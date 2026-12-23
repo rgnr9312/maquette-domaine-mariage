@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Visite interactive d'un domaine de mariage. Démonstration : lieu, nom et prix fictifs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aubelune, domaine de mariage">
+<meta property="og:description" content="Visite interactive d'un domaine de mariage. Démonstration : lieu, nom et prix fictifs.">
+<meta property="og:image" content="apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Aubelune, domaine de mariage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="chargement">
+<div id="scene" aria-hidden="true">
+  <div class="cadre" id="cadre">
+    <div id="ciel">
+      <img id="cielJour" src="img/ciel_jour.jpg" alt="">
+      <img id="cielNuit" src="img/ciel_nuit.jpg" alt="" class="nuit">
+    </div>
+    <div id="ouvert">
+      <img src="img/ouvert_jour.jpg" alt=""><img src="img/ouvert_nuit.jpg" alt="" class="nuit">
+      <div id="toit"><img src="img/toit_jour.webp" alt=""><img src="img/toit_nuit.webp" alt="" class="nuit"></div>
+    </div>
+    <img id="route" src="img/route.jpg" alt="">
+  </div>
+  <canvas id="pano"></canvas>
+  <div class="cadre" id="films"></div>
+</div>
+<div class="voile" aria-hidden="true"></div>
+<div id="plaques"><div class="cadre" id="reperes"></div></div>
+
+<header>
+  <div id="barre">
+    <button class="marque" data-act="accueil" aria-label="Aubelune, revenir à l'accueil">Aubelune</button>
+    <nav aria-label="Le site">
+      <button data-act="accueil" data-onglet="accueil" id="bAccueil">Accueil</button>
+      <button data-act="visite" data-onglet="visite" id="bVisite">Visite</button>
+      <button data-act="plan" data-onglet="plan" id="bPlan">Plan 3D</button>
+      <button data-act="formules" data-onglet="formules">Formules</button>
+    </nav>
+    <button data-act="nuit" id="bNuit"><span class="long">Voir de nuit</span><span class="court">Nuit</span></button>
+    <button data-act="reserver" data-onglet="reserver" id="bReserver"><span class="long">Demander une date</span><span class="court">Votre date</span></button>
+  </div>
+  <nav id="pieces" aria-label="Le déroulé du jour : aller directement à un lieu"><button data-act="ciel" data-lieu="ciel" id="bCiel"><time>Le domaine</time>Vue du ciel</button></nav>
+</header>
+
+<main>
+  <section id="accueil">
+    <h1>Aubelune</h1>
+    <p>Une demeure de campagne pour un seul mariage à la fois.</p>
+    <p><button class="fort" data-act="ciel">Commencer la visite</button></p>
+    <p class="consigne"><i></i><span data-souris="Ou molette vers le bas pour avancer" data-doigt="Ou glissez vers le haut pour avancer"></span></p>
+  </section>
+  <section id="fiche">
+    <h2>Heure par heure</h2>
+    <p>160 invités, une cérémonie dans le parc, le dîner dans l'orangerie et le bal dans la demeure. À partir de 6&nbsp;400&nbsp;€.</p>
+    <p class="consigne"><i></i><span data-souris="Molette vers le bas pour entrer, ou appuyez sur un numéro pour ouvrir le plan" data-doigt="Glissez vers le haut pour entrer, ou appuyez sur un numéro pour ouvrir le plan"></span></p>
+  </section>
+  <section id="legende"><h2>Le plan 3D</h2><p>Appuyez sur un lieu pour le voir.</p></section>
+  <section id="piece"><div aria-live="polite"><h2></h2><p></p></div><button class="fort" id="bPiece" data-act="reserver" hidden></button></section>
+  <div id="cartes"></div>
+  <button class="suite" data-act="suite"><span class="pas"></span><span class="bloc"><time class="quand"></time><strong class="ou"></strong><small class="par"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button>
+  <p id="enroute" role="status"></p>
+</main>
+<p id="mention">Démonstration : lieu, nom, surfaces et prix fictifs</p>
+
+<aside id="page" aria-labelledby="tPage" hidden>
+  <button id="fermePage" data-act="fermePage" aria-label="Fermer et reprendre la visite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="tPage" tabindex="-1"></h2>
+  <div id="contenu"></div>
+  <p class="fictif">Démonstration : le lieu, le nom, les surfaces et les prix sont fictifs.</p>
+</aside>
+<dialog id="fenetre" aria-labelledby="tFenetre">
+  <div id="vitrine">
+    <i class="voilage g"></i><i class="voilage d"></i>
+    <div class="outils">
+      <button data-act="nuit"><span class="long">Voir de nuit</span><span class="court">Nuit</span></button>
+      <button data-act="plein" aria-label="Plein écran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button data-act="ferme" aria-label="Fermer et revenir au plan" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <span class="aide" data-souris="Cliquez et glissez pour tourner" data-doigt="Glissez pour tourner"></span>
+    <div class="appui"><div><h2 id="tFenetre"></h2><p></p></div><div id="vignettes"></div></div>
+    <button class="suite" data-act="suite"><span class="pas"></span><span class="bloc"><time class="quand"></time><strong class="ou"></strong><small class="par"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></button>
+  </div>
+</dialog>
+<div id="attente" role="status">Ouverture de la visite</div>
+<script src="lieu.js"></script>
+<script src="moteur.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
